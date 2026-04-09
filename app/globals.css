@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base ─────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  /* Arctic-dominant: warm off-white, iOS/Mac feel */
+  background-color: #F5F4F1;
+  color: #090F15;
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  /* Retina-sharp text rendering */
+  text-rendering: optimizeLegibility;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #F5F4F1; }
+::-webkit-scrollbar-thumb { background: #B3B7BA; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #6C6D74; }
+
+/* ─── Selection ─────────────────────────────────────── */
+::selection {
+  background: rgba(9, 15, 21, 0.10);
+  color: #090F15;
+}
+
+/* ─── Glass utilities — light theme ────────────────── */
+@layer utilities {
+  /* Light glass: white frosted card (Apple macOS/iOS style) */
+  .glass {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border: 1px solid rgba(9, 15, 21, 0.07);
+  }
+
+  .glass-light {
+    background: rgba(255, 255, 255, 0.50);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(9, 15, 21, 0.06);
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.80);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border: 1px solid rgba(9, 15, 21, 0.07);
+  }
+
+  /* Dark glass for footer / dark sections */
+  .glass-dark {
+    background: rgba(38, 46, 54, 0.60);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(211, 209, 206, 0.10);
+  }
+
+  /* Apple-quality card shadow */
+  .shadow-apple {
+    box-shadow:
+      0 2px 8px rgba(9, 15, 21, 0.04),
+      0 8px 24px rgba(9, 15, 21, 0.06),
+      0 0 0 1px rgba(9, 15, 21, 0.04);
+  }
+
+  .shadow-apple-lg {
+    box-shadow:
+      0 4px 16px rgba(9, 15, 21, 0.06),
+      0 24px 64px rgba(9, 15, 21, 0.10),
+      0 0 0 1px rgba(9, 15, 21, 0.05);
+  }
+
+  .shadow-apple-xl {
+    box-shadow:
+      0 8px 32px rgba(9, 15, 21, 0.08),
+      0 40px 100px rgba(9, 15, 21, 0.14),
+      0 0 0 1px rgba(9, 15, 21, 0.05);
+  }
+
+  /* Gradient text — dark on light bg */
+  .text-gradient {
+    background: linear-gradient(135deg, #090F15 0%, #262E36 60%, #6C6D74 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-accent {
+    background: linear-gradient(135deg, #262E36 0%, #6C6D74 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Section divider */
+  .section-divider {
+    background: linear-gradient(90deg, transparent, rgba(9,15,21,0.08), transparent);
+    height: 1px;
+    width: 100%;
+  }
+
+  /* Subtle grid bg for light sections */
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(9,15,21,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(9,15,21,0.03) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+
+  /* Dark section overrides */
+  .dark-section {
+    background-color: #090F15;
+    color: #D3D1CE;
+  }
+
+  .dark-section .glass {
+    background: rgba(38, 46, 54, 0.55);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(211, 209, 206, 0.08);
+  }
+}
